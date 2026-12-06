@@ -42,5 +42,8 @@ button{cursor:pointer}
 .twinkle{position:absolute;color:var(--accent);font:2rem Georgia}.t1{left:1%;top:2%}.t2{right:0;top:16%}.t3{left:6%;bottom:6%}
 footer{margin-top:auto;border-top:1px solid var(--secondary);gap:.6rem;padding:1.4rem 0;font:italic 1rem var(--headingFont)}
 .empty{padding:5rem 0}
+.celebration{margin:1rem 0}.celebration canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.celebration button{display:inline-flex;align-items:center;gap:.5rem}
+@media(prefers-reduced-motion:reduce){.celebration{display:none}}
 @media(max-width:720px){.mast{min-height:64px}.tagline{display:none}.hero{grid-template-columns:1fr;gap:1rem;padding:2.7rem 0 1.6rem}.hero-copy{max-width:520px}.letter-scene{width:min(95%,390px)}.wrap{width:calc(100% - 2.5rem)}.letter-border i{font-size:clamp(2.8rem,10vw,3.8rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

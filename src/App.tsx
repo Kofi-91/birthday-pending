@@ -4,6 +4,7 @@ import { birthdays, rose } from './config/birthdays'
 import { site } from './config/site'
 import { useBirthday } from './hooks/useBirthday'
 import { BirthdayHero } from './components/BirthdayHero'
+import { Celebration } from './components/Celebration'
 import { BirthdayQuiz } from './components/BirthdayQuiz'
 import { sendAnswers, mockMode } from './services/submissions'
 import './styles/global.css'
@@ -19,7 +20,11 @@ export default function App() {
     <header><div className="wrap mast"><a className="brand" href="#top"><Mail aria-hidden="true"/>birthday pending.</a>
     <span className="tagline">{site.tagline}</span></div></header>
     <main className="wrap" id="top">{active && profile ? <>
-      <BirthdayHero profile={profile} today={active.today} now={now} target={active.target} onStart={() => setOpened(key)}/>
+      <BirthdayHero profile={profile} today={active.today} now={now} target={active.target}
+        celebration={<Celebration key={key} theme={theme}/>} onStart={() => {
+          setOpened(key)
+          document.getElementById('investigation')?.scrollIntoView()
+        }}/>
       {mockMode && <p role="status">Development preview · Email delivery is simulated.</p>}
       {profile.quiz.enabled && <BirthdayQuiz key={key} profile={profile} open={opened === key} onStart={() => setOpened(key)}
         send={(answers, trap) => sendAnswers(profile, active.occurrence, answers, trap)}/>}
