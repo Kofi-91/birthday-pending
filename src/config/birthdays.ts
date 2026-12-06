@@ -1,4 +1,5 @@
 import type { BirthdayProfile, Theme } from '../types/birthday'
+import { ellaQuestions } from './ellaQuestions'
 
 export const rose: Theme = {
   primary: '#802d46', secondary: '#efd0cf', accent: '#be6678', background: '#faf5ed',
@@ -12,7 +13,7 @@ const ella: BirthdayProfile = {
   birthdayMessage: 'Wishing you a day full of little surprises and plenty of reasons to smile.',
   quiz: { enabled: true, title: 'Operation Birthday Intelligence',
     intro: 'A few discreet enquiries for the birthday planner. Your cooperation is highly appreciated.',
-    questions: [], completionHeading: 'Investigation complete.',
+    questions: ellaQuestions, completionHeading: 'Investigation complete.',
     completionMessage: 'Thank you for cooperating. Your answers will definitely not be used by a certain someone to make your birthday extra special.' },
 }
 

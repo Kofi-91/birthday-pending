@@ -4,6 +4,7 @@ import { birthdays, rose } from './config/birthdays'
 import { site } from './config/site'
 import { useBirthday } from './hooks/useBirthday'
 import { BirthdayHero } from './components/BirthdayHero'
+import { BirthdayQuiz } from './components/BirthdayQuiz'
 import './styles/global.css'
 
 export default function App() {
@@ -18,7 +19,8 @@ export default function App() {
     <span className="tagline">{site.tagline}</span></div></header>
     <main className="wrap" id="top">{active && profile ? <>
       <BirthdayHero profile={profile} today={active.today} now={now} target={active.target} onStart={() => setOpened(key)}/>
-      {opened === key && <section><h2>{profile.quiz.title}</h2></section>}
+      {profile.quiz.enabled && <BirthdayQuiz key={key} profile={profile} open={opened === key} onStart={() => setOpened(key)}
+        send={async () => { throw new Error('Submission service is unavailable.') }}/>}
     </> : <section className="empty"><h1>birthday pending.</h1><p>No birthdays on the calendar just yet.</p></section>}</main>
     <footer className="wrap"><Heart size={15} aria-hidden="true"/> {site.tagline}</footer>
   </div>
