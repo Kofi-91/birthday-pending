@@ -47,3 +47,8 @@ footer{margin-top:auto;border-top:1px solid var(--secondary);gap:.6rem;padding:1
 @media(prefers-reduced-motion:reduce){.celebration{display:none}}
 @media(max-width:720px){.mast{min-height:64px}.tagline{display:none}.hero{grid-template-columns:1fr;gap:1rem;padding:2.7rem 0 1.6rem}.hero-copy{max-width:520px}.letter-scene{width:min(95%,390px)}.wrap{width:calc(100% - 2.5rem)}.letter-border i{font-size:clamp(2.8rem,10vw,3.8rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:390px){
+  .postal{transform:scale(.6);transform-origin:top right}
+  .letter-border i{font-size:2.35rem;margin-top:14%}
+  .eyebrow{gap:.4rem;letter-spacing:.06em;font-size:.73rem}
+}
