@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { FolderHeart, LockKeyhole } from 'lucide-react'
+import { BookOpen, FolderHeart, LockKeyhole } from 'lucide-react'
 import type { BirthdayProfile } from '../types/birthday'
 import { readable, validate, type Answers } from '../utils/answers'
 import './quiz.css'
@@ -16,7 +16,8 @@ export function BirthdayQuiz(props: Props) {
 }
 
 function Wizard({ profile, open, onStart, send }: Props) {
-  const quiz = profile.quiz
+  const { quiz, labels } = profile
+  const TabIcon = profile.theme.decoration === 'theatre' ? BookOpen : FolderHeart
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<Answers>({})
   const [error, setError] = useState('')
@@ -49,17 +50,17 @@ function Wizard({ profile, open, onStart, send }: Props) {
   }
 
   return <section className="dossier" id="investigation" aria-label={quiz.title}>
-    <div className="folder-tab"><FolderHeart size={15} aria-hidden="true"/> Birthday dossier</div>
+    <div className="folder-tab"><TabIcon size={15} aria-hidden="true"/> {labels?.tab ?? 'Birthday dossier'}</div>
     <div className="paper">
       <header className="quiz-head"><div><h2>{quiz.title}</h2><p>{quiz.intro}</p></div>
-      <span className="classified" aria-hidden="true">Classified</span></header>
-      {!open ? <button className="text-button" onClick={onStart}>Begin questionnaire</button> : done ? <div role="status">
+      <span className="classified" aria-hidden="true">{labels?.stamp ?? 'Classified'}</span></header>
+      {!open ? <button className="text-button" onClick={onStart}>{labels?.start ?? 'Begin questionnaire'}</button> : done ? <div role="status">
         <h3 ref={focus} tabIndex={-1}>{state === 'mock' ? 'Practice run complete.' : quiz.completionHeading}</h3>
         <p>{state === 'mock' ? 'Development preview only. No answers were sent.' : quiz.completionMessage}</p></div> : <>
-        <div className="progress"><span>{q ? 'Question ' + (index + 1) + ' of ' + quiz.questions.length : 'Final review'}</span>
+        <div className="progress"><span>{q ? (labels?.step ?? 'Question') + ' ' + (index + 1) + ' of ' + quiz.questions.length : 'Final review'}</span>
         <progress aria-label="Questionnaire progress" value={index + 1} max={quiz.questions.length + 1}/></div>
-        <h3 tabIndex={-1} ref={focus}>{q?.title ?? 'Review your answers'}</h3>
-        {q ? <fieldset aria-describedby={error ? 'quiz-error' : undefined}><legend>{q.prompt} {!q.required && <small>(optional)</small>}</legend>
+        <h3 tabIndex={-1} ref={focus}>{q?.title ?? labels?.review ?? 'Review your answers'}</h3>
+        {q ? <fieldset key={q.id} aria-describedby={error ? 'quiz-error' : undefined}><legend>{q.prompt} {!q.required && <small>(optional)</small>}</legend>
           {q.type === 'text' ? <><textarea aria-label={q.prompt} maxLength={q.maxLength} value={typeof value === 'string' ? value : ''} onChange={e => answer(e.target.value)}/>
           <small>{value?.length ?? 0} / {q.maxLength}</small></> : q.options.map(option => {
             const multi = q.type === 'multiple'
@@ -78,8 +79,8 @@ function Wizard({ profile, open, onStart, send }: Props) {
             const issue = validate(q, value)
             if (issue) setError(issue)
             else move(index + 1)
-          }}>{index === quiz.questions.length - 1 ? 'Review answers' : 'Next'}</button> :
-          <button className="primary" disabled={locked.current} onClick={submit}>{state === 'sending' ? 'Sending…' : 'Send answers'}</button>}</div>
+          }}>{index === quiz.questions.length - 1 ? labels?.review ?? 'Review answers' : labels?.next ?? 'Next'}</button> :
+          <button className="primary" disabled={locked.current} onClick={submit}>{state === 'sending' ? 'Sending…' : labels?.submit ?? 'Send answers'}</button>}</div>
       </>}
       <p className="privacy"><LockKeyhole size={14} aria-hidden="true"/> Submitted answers are shared with the birthday planner.</p>
     </div>

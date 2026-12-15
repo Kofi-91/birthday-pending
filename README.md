@@ -38,14 +38,14 @@ The selector rejects duplicate enabled IDs, empty IDs, non-finite priorities and
 
 ### Add or personalise a recipient
 
-1. Copy one of the typed profiles in `src/config/birthdays.ts`, give it a unique ID, set its first name, month, day and enabled flag, then add it to `birthdays`. Pip is a fictional example. Disable Pip if only Ella should appear.
+1. Copy one of the typed profiles in `src/config/birthdays.ts`, give it a unique ID, set its first name, month, day and enabled flag, then add it to `birthdays`. Pip is a fictional example. Pip remains enabled for 8 June. Change the placeholder name in `src/config/sister.ts` to personalise the 20 December edition. Its optional `labels` override the default questionnaire wording.
 2. Edit the heading, subtitle, countdown label, birthday message, quiz introduction and completion text. Set `quiz.enabled` to false to hide the investigation.
-3. Copy the theme object and adjust its colour and font values. The theme becomes CSS custom properties scoped to the active edition. Pick `hearts`, `stars` or `confetti` for the letter decoration. Check contrast after changing colours.
+3. Copy the theme object and adjust its colour and font values. The theme becomes CSS custom properties scoped to the active edition. Pick `hearts`, `stars` `confetti` or `theatre` for the letter decoration. Check contrast after changing colours.
 4. Give each question a unique ID, title, prompt, feedback and required flag. Use `single` or `multiple` with distinct options, or `text` with a positive maximum length. Keep at least one question in an enabled questionnaire. Ella’s final confession allows 1,000 characters.
 
 ### Preview transitions and submissions
 
-In the development server, append `?now=2026-12-14T23:59:55Z` to see Ella’s birthday begin after five seconds. Try `?now=2026-12-15T23:59:55Z` for the handoff to Pip. The simulated UTC clock continues ticking. Production builds always use the device’s clock.
+In the development server, append `?now=2026-12-14T23:59:55Z` to see Ella’s birthday begin after five seconds. Try `?now=2026-12-15T23:59:55Z` for the handoff to the theatre countdown, then try `?now=2026-12-19T23:59:55Z` for opening night and `?now=2026-12-20T23:59:55Z` for the handoff to Pip. The simulated UTC clock continues ticking. Production builds always use the device’s clock.
 
 For email-free practice, copy `.env.example` to `.env.local`, set `VITE_MOCK_SUBMISSIONS=true` and restart Vite. The page labels the preview and confirms that no answers were sent. Production builds remove this mode. Automated tests mock the network.
 
@@ -53,7 +53,7 @@ For email-free practice, copy `.env.example` to `.env.local`, set `VITE_MOCK_SUB
 
 1. Create a form in a free Formspree account. Set and verify the planner’s destination inbox.
 2. Copy the public form endpoint (format `https://formspree.io/f/FORMID`) into `VITE_FORMSPREE_ENDPOINT` in `.env.local`. Keep mock mode false when checking delivery. Restart the dev server after changes.
-3. The final Send answers button submits one JSON request with recipient ID, first name, birthday occurrence, UTC submission time and numbered questions with readable answers. Success requires the provider’s JSON acknowledgement. Verify delivery separately in the destination inbox.
+3. The final submission button (Final Curtain in the theatre edition) submits one JSON request with recipient ID, first name, birthday occurrence, UTC submission time and numbered questions with readable answers. Success requires the provider’s JSON acknowledgement. Verify delivery separately in the destination inbox.
 4. Enable the spam protections and domain restrictions available on your plan. The form includes Formspree’s honeypot. Provider quotas, filtering and network connectivity affect delivery. An ambiguous network failure can occur after the server accepts a request, so a manual retry may duplicate a message.
 
 [Formspree AJAX documentation](https://help.formspree.io/articles/building-your-form/submit-forms-with-javascript-ajax/)

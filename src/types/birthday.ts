@@ -16,7 +16,7 @@ export interface Theme {
   muted: string
   headingFont: string
   bodyFont: string
-  decoration: 'hearts' | 'stars' | 'confetti'
+  decoration: 'hearts' | 'stars' | 'confetti' | 'theatre'
 }
 
 interface QuestionBase {
@@ -37,6 +37,16 @@ export interface BirthdayProfile extends Schedule {
   countdownLabel: string
   birthdayMessage: string
   theme: Theme
+  labels?: {
+    start?: string
+    tab?: string
+    stamp?: string
+    step?: string
+    next?: string
+    review?: string
+    submit?: string
+    celebration?: string
+  }
   quiz: {
     enabled: boolean
     title: string

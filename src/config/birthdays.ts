@@ -1,5 +1,6 @@
 import type { BirthdayProfile, Theme } from '../types/birthday'
 import { ellaQuestions } from './ellaQuestions'
+import { sister } from './sister'
 
 export const rose: Theme = {
   primary: '#802d46', secondary: '#efd0cf', accent: '#be6678', background: '#faf5ed',
@@ -29,4 +30,4 @@ const demo: BirthdayProfile = {
     completionMessage: 'Thank you for helping plan the celebration.' },
 }
 
-export const birthdays = [ella, demo]
+export const birthdays = [ella, demo, sister]

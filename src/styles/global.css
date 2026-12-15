@@ -1,4 +1,5 @@
 *{box-sizing:border-box}
+.timer-label{display:none}
 html{scroll-behavior:smooth}
 body{margin:0}
 .site{min-height:100vh;background:var(--background);color:var(--text);font:1rem/1.55 var(--bodyFont);display:flex;flex-direction:column}

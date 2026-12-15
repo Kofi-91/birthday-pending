@@ -1,0 +1,76 @@
+[data-decoration="theatre"] {
+  background:
+    radial-gradient(ellipse at 76% 0%, #c89b3c24, transparent 48%),
+    conic-gradient(from 145deg at 82% -5%, transparent, #f2e3c211 38deg, transparent 66deg),
+    var(--background);
+}
+
+[data-decoration="theatre"] .hero-copy { min-width: 0; overflow-wrap: anywhere }
+[data-decoration="theatre"] h1 { letter-spacing: -.045em; max-width: 12ch }
+[data-decoration="theatre"] .timer-label,
+[data-decoration="theatre"] .act {
+  display: block;
+  margin-top: 1.5rem;
+  font: italic 1.3rem var(--headingFont);
+  color: var(--accent);
+}
+[data-decoration="theatre"] .countdown { margin-top: .6rem; gap: clamp(.25rem, 1vw, 1rem) }
+[data-decoration="theatre"] .countdown div { min-width: 0 }
+[data-decoration="theatre"] .primary {
+  color: var(--background);
+  border-radius: 3px;
+  outline: 1px solid var(--secondary);
+  outline-offset: -5px;
+}
+[data-decoration="theatre"] .primary:focus-visible { outline: 3px solid var(--text); outline-offset: 4px }
+[data-decoration="theatre"] .letter,
+[data-decoration="theatre"] .paper {
+  background:
+    radial-gradient(ellipse, transparent 48%, #79532622),
+    repeating-linear-gradient(5deg, #79532606 0 1px, transparent 1px 4px),
+    var(--surface);
+  color: var(--background);
+  --primary: #513415;
+  --muted: #604321;
+  --accent: var(--secondary);
+  --text: var(--background);
+}
+[data-decoration="theatre"] .letter-border { border: 3px double var(--secondary) }
+[data-decoration="theatre"] .letter-scene { container-type: inline-size }
+[data-decoration="theatre"] .postal { transform: none }
+[data-decoration="theatre"] .postmark { font-size: 1.7cqw; padding: 1.2cqw }
+[data-decoration="theatre"] .waves { font-size: 3.5cqw }
+[data-decoration="theatre"] .stamp { padding: 1cqw; border-width: .6cqw }
+[data-decoration="theatre"] .stamp svg { width: 5cqw; height: 5cqw }
+[data-decoration="theatre"] .letter-border i {
+  position: absolute;
+  top: 38%;
+  margin: 0;
+  max-width: 98%;
+  white-space: nowrap;
+}
+[data-decoration="theatre"] .written-date { position: absolute; top: 69%; margin: 0; font-size: 2.6cqw }
+[data-decoration="theatre"] .letter-rule { position: absolute; top: 81%; font-size: 4cqw }
+[data-decoration="theatre"] .stamp,
+[data-decoration="theatre"] .folder-tab { color: var(--surface) }
+[data-decoration="theatre"] .seal {
+  color: var(--background);
+  background: linear-gradient(130deg, var(--accent), var(--primary) 65%, var(--secondary));
+  box-shadow: 2px 5px 8px #17130e66;
+}
+[data-decoration="theatre"] .paper .primary { color: var(--surface) }
+[data-decoration="theatre"] .option:has(:checked) { background: #c89b3c42 }
+[data-decoration="theatre"] .actions { flex-wrap: wrap }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-decoration="theatre"] .letter-scene,
+  [data-decoration="theatre"] .act,
+  [data-decoration="theatre"] fieldset,
+  [data-decoration="theatre"] .review {
+    animation: curtain-rise .45s ease-out;
+  }
+}
+@keyframes curtain-rise {
+  from { opacity: 0; transform: translateY(12px) }
+  to { opacity: 1; transform: translateY(0) }
+}
