@@ -72,12 +72,18 @@ it('identifies the sister and her six answers in the Formspree payload', async (
   const post = vi.fn().mockResolvedValue(Response.json({ ok: true }))
   vi.stubGlobal('fetch', post)
   const answers = {
-    activities: ['Dinner out'], atmosphere: 'Quiet and cosy', spending: 'The food',
-    gift: 'A keepsake with a story', surprises: 'Give me a few clues',
+    activities: ['Visiting somewhere new'],
+    atmosphere: 'Something quiet and cosy',
+    spending: 'Tickets to an experience or event',
+    gift: ['Technology or gadgets', 'Money or gift cards'],
+    surprises: 'I love a good surprise',
+    requests: '',
   }
   await sendAnswers(sister, '2026-12-20', answers, '', 'https://formspree.io/f/example')
-  expect(JSON.parse(post.mock.calls[0][1].body)).toMatchObject({
+  const payload = JSON.parse(post.mock.calls[0][1].body)
+  expect(payload).toMatchObject({
     recipient: sister.name, profile_id: 'sister', birthday_occurrence: '2026-12-20',
-    message: expect.stringContaining('6. Any special requests, things to avoid or birthday traditions to bring back?\nSkipped'),
   })
+  expect(payload.message).toContain(`4. ${sister.quiz.questions[3].prompt}\nTechnology or gadgets, Money or gift cards`)
+  expect(payload.message).toContain(`6. ${sister.quiz.questions[5].prompt}\nSkipped`)
 })
